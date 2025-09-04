@@ -6,21 +6,23 @@ import (
 
 var config = `
 Host host1
-	HostName hos1.com
-	Port 6743
-	User root
-	
+HostName   hos1.com
+Port 6743
+User root
+
 Host host2
-	HostName 192.168.1.11
-	User root
-	NotSupported Key
-	IdentityFile c:\ssh_keys\id_rsa
-	
+HostName 192.168.1.11
+User root
+    # A comment line that should be ignored
+HostKeyAlgorithms ssh-rsa
+NotSupported Key
+IdentityFile c:\ssh_keys\id_rsa
+
 Host host3-prod
-	HostName ubuntu.com
-	Port 5369
-	User ubuntu
-	IdentityFile ~/.ssh/id_rsa
+HostName ubuntu.com
+Port 5369
+User ubuntu
+IdentityFile ~/.ssh/id_rsa
 `
 
 func TestParsing(t *testing.T) {
