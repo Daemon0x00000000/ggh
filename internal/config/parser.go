@@ -42,30 +42,33 @@ func ParseWithSearch(search string, configFile string) ([]SSHConfig, error) {
 		}
 
 		for _, line := range lines {
-			if len(line) == 0 || line[0] == '#' {
+			line = strings.TrimSpace(line)
+			if line == "" || strings.HasPrefix(line, "#") {
 				continue
 			}
 
-			line = strings.ReplaceAll(strings.TrimLeft(line, " "), "\t", "")
-			lineData := strings.Split(line, " ")
-			value := ""
-			if len(lineData) > 1 {
-				value = lineData[1]
+			fields := strings.Fields(line)
+			if len(fields) < 2 {
+				continue
 			}
-			switch {
-			case strings.Contains(line, "Include"):
+
+			key := strings.ToLower(fields[0])
+			value := fields[1]
+
+			switch key {
+			case "include":
 				result, err := ParseInclude(search, value)
 				if err != nil {
 					panic(err)
 				}
 				configs = append(configs, result...)
-			case strings.Contains(line, "Host"):
+			case "hostname":
 				sshConfig.Host = value
-			case strings.Contains(line, "Port"):
+			case "port":
 				sshConfig.Port = value
-			case strings.Contains(line, "User"):
+			case "user":
 				sshConfig.User = value
-			case strings.Contains(line, "IdentityFile"):
+			case "identityfile":
 				sshConfig.Key = value
 			}
 		}
